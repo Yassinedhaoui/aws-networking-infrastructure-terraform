@@ -6,6 +6,14 @@ A hands-on lab for designing, provisioning, and validating a segmented AWS-style
 
 ## Architecture
 
+### Architecture diagram
+
+![AWS networking architecture showing the VPC, public and private subnets, internet gateway, route table, security groups, and Terraform resource flow](docs/architecture.jpeg)
+
+*The diagram summarizes the intended network design. In this repository, Terraform provisions the VPC resources and emulated EC2 instances through LocalStack; the Nginx container described below is a separate local Docker workload, not part of the VPC.*
+
+### Topology overview
+
 ```text
                          Local machine
   ┌──────────────────────────────────────────────────────────────┐
@@ -53,6 +61,8 @@ aws-networking-infrastructure-terraform/
 ├── outputs.tf                  # Resource IDs and emulated instance IPs
 ├── terraform.tfvars.example    # Example local lab configuration
 ├── .gitignore                  # Terraform cache/state exclusions
+├── docs/
+│   └── architecture.jpeg       # Architecture diagram shown in this README
 └── web/
     ├── Dockerfile              # nginx:alpine image definition
     └── index.html              # Static lab page served by Nginx
