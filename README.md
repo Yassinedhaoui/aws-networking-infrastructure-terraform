@@ -25,23 +25,23 @@ A hands-on lab for designing, provisioning, and validating a segmented AWS-style
   │                                                              │
   │ LocalStack (us-east-1, localhost:4566)                       │
   │  ┌────────────────────────────────────────────────────────┐  │
-  │  │ VPC: Lab-VPC — 10.0.0.0/16                              │  │
-  │  │ DNS support + DNS hostnames enabled                     │  │
+  │  │ VPC: Lab-VPC — 10.0.0.0/16                             │  │
+  │  │ DNS support + DNS hostnames enabled                    │  │
   │  │                                                        │  │
   │  │  ┌─ Public-Subnet — 10.0.1.0/24 ────────────────────┐  │  │
-  │  │  │ Web-Server (emulated EC2) · web_sg              │  │  │
-  │  │  │ map_public_ip_on_launch = true                  │  │  │
-  │  │  └───────────────────┬─────────────────────────────┘  │  │
+  │  │  │ Web-Server (emulated EC2) · web_sg              │   │  │
+  │  │  │ map_public_ip_on_launch = true                  │   │  │
+  │  │  └───────────────────┬─────────────────────────────┘   │  │
   │  │                      │ Public-Route-Table              │  │
-  │  │                      │ 0.0.0.0/0 → Lab-IGW              │  │
+  │  │                      │ 0.0.0.0/0 → Lab-IGW             │  │
   │  │                      └───────────────┬─────────────────┘  │
   │  │                                      │                    │
-  │  │                               Lab-IGW (attached)           │
+  │  │                               Lab-IGW (attached)          │
   │  │                                      │                    │
   │  │  ┌─ Private-Subnet — 10.0.2.0/24 ───────────────────┐  │  │
   │  │  │ Database-Server (emulated EC2) · db_sg           │  │  │
   │  │  │ Isolated: no route to the Internet Gateway       │  │  │
-  │  │  └─────────────────────────────────────────────────┘  │  │
+  │  │  └─────────────────────────────────────────────────┘   │  │
   │  │                                                        │  │
   │  │  web_sg: SSH/22 and HTTP/80                            │  │
   │  │  db_sg: database port (default 5432), source web_sg    │  │
@@ -103,7 +103,7 @@ Start LocalStack and verify that its services endpoint is available on port `456
 
 ```bash
 docker info
-lstk start -d
+lstk start
 lstk status services
 docker ps --filter "publish=4566"
 ```
