@@ -28,7 +28,7 @@ A hands-on lab for designing, provisioning, and validating a segmented AWS-style
   │  │ VPC: Lab-VPC — 10.0.0.0/16                             │  │
   │  │ DNS support + DNS hostnames enabled                    │  │
   │  │                                                        │  │
-  │  │  ┌─ Public-Subnet — 10.0.1.0/24 ────────────────────┐  │  │
+  │  │  ┌─ Public-Subnet — 10.0.1.0/24 ───────────────────┐   │  │
   │  │  │ Web-Server (emulated EC2) · web_sg              │   │  │
   │  │  │ map_public_ip_on_launch = true                  │   │  │
   │  │  └───────────────────┬─────────────────────────────┘   │  │
@@ -38,9 +38,9 @@ A hands-on lab for designing, provisioning, and validating a segmented AWS-style
   │  │                                      │                    │
   │  │                               Lab-IGW (attached)          │
   │  │                                      │                    │
-  │  │  ┌─ Private-Subnet — 10.0.2.0/24 ───────────────────┐  │  │
-  │  │  │ Database-Server (emulated EC2) · db_sg           │  │  │
-  │  │  │ Isolated: no route to the Internet Gateway       │  │  │
+  │  │  ┌─ Private-Subnet — 10.0.2.0/24 ──────────────────┐   │  │
+  │  │  │ Database-Server (emulated EC2) · db_sg          │   │  │
+  │  │  │ Isolated: no route to the Internet Gateway      │   │  │
   │  │  └─────────────────────────────────────────────────┘   │  │
   │  │                                                        │  │
   │  │  web_sg: SSH/22 and HTTP/80                            │  │
