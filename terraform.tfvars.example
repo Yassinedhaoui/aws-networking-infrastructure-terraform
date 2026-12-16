@@ -1,0 +1,20 @@
+aws_region          = "us-east-1"
+use_localstack      = true
+localstack_endpoint = "http://localhost:4566"
+project_name        = "Lab"
+
+# Network CIDRs & AZs (matches diagram 10.0.0.0/16)
+vpc_cidr            = "10.0.0.0/16"
+public_subnet_cidr  = "10.0.1.0/24"
+private_subnet_cidr = "10.0.2.0/24"
+public_az           = "us-east-1a"
+private_az          = "us-east-1b"
+
+# Compute & Database
+ami_id              = "ami-df5de72bdb3b" # From ec2 describe-images on LocalStack[cite: 3]
+web_instance_type   = "t3.micro"
+db_instance_type    = "t3.micro"
+db_port             = 5432
+
+# Security
+ssh_allowed_cidr    = "0.0.0.0/0" # Restrict to "<your-ip>/32" on real AWS
